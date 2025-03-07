@@ -8,6 +8,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__ . '/../modules/Main/routes/web.php',
         commands: __DIR__ . '/../modules/Main/routes/console.php',
+        api: __DIR__ . '/../modules/Main/routes/api.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
