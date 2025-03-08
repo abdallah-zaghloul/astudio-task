@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Main\Data;
+namespace Modules\Main\Data\Base;
 
 use Modules\Main\Enums\HTTPErrorCodeEnum;
 use Modules\Main\Traits\Response;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Auth\Database\Factories;
+namespace Modules\Main\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;

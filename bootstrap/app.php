@@ -4,9 +4,12 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Modules\Main\Enums\HTTPErrorCodeEnum;
+use Modules\Main\Http\Middleware\UserAuthMiddleware;
 use Modules\Main\Traits\Response;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Illuminate\Auth\AuthenticationException;
+
 
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -17,7 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+            'auth' => UserAuthMiddleware::class
+        ]);
     })
     ->withExceptions(function (Exceptions $handler) {
         $handler->render(fn(\Exception $e) => match (true) {
@@ -26,7 +31,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 errors: $e->errors(),
                 shouldThrow: false
             ),
-            $e instanceof HttpException => Response::error(code: $e->getStatusCode(), shouldThrow: false),
+            $e instanceof AuthenticationException => Response::error(
+                code: HTTPErrorCodeEnum::UNAUTHORIZED,
+                shouldThrow: false
+            ),
+            $e instanceof HttpException => Response::error(
+                code: $e->getStatusCode(),
+                shouldThrow: false
+            ),
             default => $e
         });
     })->create()

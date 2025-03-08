@@ -10,6 +10,11 @@ use function Illuminate\Support\enum_value;
 
 trait Response
 {
+    /**
+     * Summary of success
+     * @param mixed $message
+     * @return mixed|\Illuminate\Http\JsonResponse
+     */
     public static function success(?string $message = null)
     {
         return response()->json(
@@ -22,12 +27,18 @@ trait Response
     }
 
 
-
-    public static function data(string $type, mixed $data, string $message)
+    /**
+     * Summary of data
+     * @param string $type
+     * @param mixed $data
+     * @param string|null $message
+     * @return mixed|\Illuminate\Http\JsonResponse
+     */
+    public static function data(string $type, mixed $data, ?string $message = null)
     {
         return response()->json(
             data: [
-                "message" => $message,
+                "message" => $message ?? trans("response.success"),
                 "type" => $type,
                 $type => $data
             ]
@@ -35,7 +46,14 @@ trait Response
     }
 
 
-
+    /**
+     * Summary of error
+     * @param HTTPErrorCodeEnum|int $code
+     * @param mixed $errors
+     * @param mixed $message
+     * @param mixed $type
+     * @param bool $shouldThrow
+     */
     public static function error(
         HTTPErrorCodeEnum|int $code,
         mixed $errors = [],
