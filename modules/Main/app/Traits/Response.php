@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Main\Traits;
+namespace App\Traits;
 
 use Illuminate\Http\Exceptions\HttpResponseException;
-use Modules\Main\Enums\HTTPErrorCodeEnum;
+use App\Enums\HTTPErrorCodeEnum;
 use Symfony\Component\HttpFoundation\Response as Code;
 use function Illuminate\Support\enum_value;
 

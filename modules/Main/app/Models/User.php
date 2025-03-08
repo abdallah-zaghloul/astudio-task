@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Main\Models;
+namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -8,7 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Laravel\Passport\HasApiTokens;
-use Modules\Main\Data\Auth\TokenData;
+use App\Data\Auth\TokenData;
 /**
  * Summary of User
  * @property int $id
@@ -20,7 +20,7 @@ use Modules\Main\Data\Auth\TokenData;
  */
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Modules\Main\Database\FactoriesUserFactory> */
+    /** @use HasFactory<\App\Database\FactoriesUserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
     /**

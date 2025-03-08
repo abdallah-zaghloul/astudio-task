@@ -27,9 +27,9 @@
     },
     "autoload": {
         "psr-4": {
-            "Modules\\Main\\": "modules/Main/app/",
-            "Modules\\Main\\Database\\Factories\\": "modules/Main/database/factories/",
-            "Modules\\Main\\Database\\Seeders\\": "modules/Main/database/seeders/"
+            "App\\": "modules/Main/app/",
+            "Database\\Factories\\": "modules/Main/database/factories/",
+            "Database\\Seeders\\": "modules/Main/database/seeders/"
         }
     },
     "autoload-dev": {

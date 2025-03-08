@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Main\Database\Seeders;
+namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Hash;
 use Illuminate\Database\Seeder;
-use Modules\Main\Models\User;
+use App\Models\User;
 
 class DatabaseSeeder extends Seeder
 {

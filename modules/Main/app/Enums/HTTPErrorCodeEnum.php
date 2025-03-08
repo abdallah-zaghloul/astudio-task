@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Main\Enums;
+namespace App\Enums;
 use Symfony\Component\HttpFoundation\Response as Code;
 
 

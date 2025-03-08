@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Main\Data\User;
+namespace App\Data\User;
 
 use Illuminate\Support\Carbon;
-use Modules\Main\Data\Auth\TokenData;
-use Modules\Main\Data\Base\BaseData;
-use Modules\Main\Models\User;
+use App\Data\Auth\TokenData;
+use App\Data\Base\BaseData;
+use App\Models\User;
 use Spatie\LaravelData\Data;
 use Illuminate\Validation\Validator;
 use Spatie\LaravelData\Attributes\Validation\Rule;

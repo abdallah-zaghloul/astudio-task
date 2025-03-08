@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Main\Data\Base;
+namespace App\Data\Base;
 
-use Modules\Main\Enums\HTTPErrorCodeEnum;
-use Modules\Main\Traits\Response;
+use App\Enums\HTTPErrorCodeEnum;
+use App\Traits\Response;
 use Spatie\LaravelData\Data;
 use Illuminate\Validation\Validator;
 

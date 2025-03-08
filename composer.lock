@@ -8641,8 +8641,8 @@
             "type": "project",
             "autoload": {
                 "psr-4": {
-                    "Modules\Main\\": "app/",
-                    "Modules\Main\Database\Seeders\\": "database/seeders/",
+                    "App\\": "app/",
+                    "Database\\Seeders\\": "database/seeders/",
                     "Database\\Factories\\": "database/factories/"
                 }
             },

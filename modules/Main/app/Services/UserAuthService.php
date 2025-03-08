@@ -1,14 +1,14 @@
 <?php
 
-namespace Modules\Main\Services;
+namespace App\Services;
 
 use Hash;
-use Modules\Main\Data\User\UserLoginData;
-use Modules\Main\Data\User\UserProfileData;
-use Modules\Main\Data\User\UserRegisterData;
-use Modules\Main\Enums\HTTPErrorCodeEnum;
-use Modules\Main\Models\User;
-use Modules\Main\Traits\Response;
+use App\Data\User\UserLoginData;
+use App\Data\User\UserProfileData;
+use App\Data\User\UserRegisterData;
+use App\Enums\HTTPErrorCodeEnum;
+use App\Models\User;
+use App\Traits\Response;
 
 class UserAuthService
 {

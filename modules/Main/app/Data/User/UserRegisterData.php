@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Main\Data\User;
+namespace App\Data\User;
 
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use Modules\Main\Data\Base\BaseData;
+use App\Data\Base\BaseData;
 use Spatie\LaravelData\Support\Validation\ValidationContext;
 
 class UserRegisterData extends BaseData

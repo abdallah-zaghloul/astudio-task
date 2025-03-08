@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Main\Data\User;
+namespace App\Data\User;
 
 use Illuminate\Validation\Rule;
-use Modules\Main\Data\Base\BaseData;
+use App\Data\Base\BaseData;
 use Spatie\LaravelData\Support\Validation\ValidationContext;
 
 class UserLoginData extends BaseData

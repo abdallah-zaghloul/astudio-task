@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Main\Http\Controllers\UserAuthController;
+use App\Http\Controllers\UserAuthController;
 
 Route::group([
     'as' => 'auth.user.',

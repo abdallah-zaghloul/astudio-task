@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Main\Providers;
+namespace App\Providers;
 
 use Illuminate\Auth\AuthServiceProvider as BaseAuthServiceProvider;
 use Laravel\Passport\Passport;

@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\Main\Http\Controllers;
+namespace App\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
-use Modules\Main\Data\User\UserLoginData;
-use Modules\Main\Data\User\UserRegisterData;
-use Modules\Main\Http\Controllers\Controller;
-use Modules\Main\Services\UserAuthService;
-use Modules\Main\Traits\Response;
+use App\Data\User\UserLoginData;
+use App\Data\User\UserRegisterData;
+use App\Http\Controllers\Controller;
+use App\Services\UserAuthService;
+use App\Traits\Response;
 
 class UserAuthController extends Controller
 {

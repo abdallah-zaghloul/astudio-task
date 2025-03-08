@@ -1,6 +1,6 @@
 <?php
 
 return [
-    Modules\Main\Providers\AppServiceProvider::class,
-    Modules\Main\Providers\AuthServiceProvider::class,
+    App\Providers\AppServiceProvider::class,
+    App\Providers\AuthServiceProvider::class,
 ];

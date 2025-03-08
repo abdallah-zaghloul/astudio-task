@@ -3,9 +3,9 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Modules\Main\Enums\HTTPErrorCodeEnum;
-use Modules\Main\Http\Middleware\UserAuthMiddleware;
-use Modules\Main\Traits\Response;
+use App\Enums\HTTPErrorCodeEnum;
+use App\Http\Middleware\UserAuthMiddleware;
+use App\Traits\Response;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Illuminate\Auth\AuthenticationException;

@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Main\Data\Auth;
+namespace App\Data\Auth;
 
 use Illuminate\Support\Carbon;
-use Modules\Main\Data\Base\BaseData;
+use App\Data\Base\BaseData;
 use Spatie\LaravelData\Attributes\Computed;
 
 
