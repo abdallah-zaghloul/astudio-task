@@ -1,18 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Project\Http\Controllers\ProjectController;
+use Modules\Project\Http\Controllers\AttributeController;
+use Modules\Project\Http\Controllers\AttributeValueController;
+use Modules\Project\Http\Controllers\AuthProjectController;
 
-Route::group([
-    'prefix' => 'projects',
-    'as' => 'projects.',
-    'middleware' => 'auth:api',
-    'controller' => ProjectController::class,
-], function () {
+Route::apiResource('projects', AuthProjectController::class)
+    ->middleware('auth:api')
+    ->parameters(['projects' => 'id']);
 
-    Route::get('/', 'list')->name('list');
-    Route::post('/', 'create')->name('create');
-    Route::get('/{id}', 'show')->name('show');
-    Route::put('/{id}', 'update')->name('update');
-    Route::delete('/{id}', 'delete')->name('delete');
-});
+Route::apiResource('attributes', AttributeController::class)
+    ->middleware('auth:api')
+    ->parameters(['attributes' => 'id']);
+
+Route::apiResource('attribute_values', AttributeValueController::class)
+    ->middleware('auth:api')
+    ->parameters(['attribute_values' => 'id']);

@@ -6,6 +6,7 @@ namespace Database\Seeders;
 use Hash;
 use Illuminate\Database\Seeder;
 use App\Models\User;
+use Laravel\Passport\Passport;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,10 +15,40 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Abdallah Zaghloul',
-            'email' => '3bdallahzaghloul@gmail.com',
-            'password' => 'Password-1234',
+        static::generateTestUser();
+    }
+
+    public static function generateTestUser(): User
+    {
+        static::setPassportServerClientCredentials();
+        return User::updateOrCreate(
+            [
+                'email' => ($email = '3bdallahzaghloul@gmail.com')
+            ],
+            [
+                'name' => 'Abdallah Zaghloul',
+                'email' => $email,
+                'password' => 'Password-1234', //password automatically hashed due to casting in User model
+            ]
+        );
+    }
+
+    protected static function setPassportServerClientCredentials(): void
+    {
+        Passport::client()->updateOrCreate([
+            'id' => config('passport.personal_access_client.id'),
+        ], [
+            'id' => config('passport.personal_access_client.id'),
+            'secret' => config('passport.personal_access_client.secret'),
+            'redirect' => config('app.url'),
+            'name' => 'Laravel Personal Access Client',
+            'personal_access_client' => true,
+            'password_client' => false,
+            'revoked' => false
+        ]);
+
+        Passport::personalAccessClient()->updateOrCreate([
+            'client_id' => config('passport.personal_access_client.id'),
         ]);
     }
 }
